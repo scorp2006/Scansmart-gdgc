@@ -52,7 +52,7 @@ export default function DashboardScreen({ navigation }) {
       <View style={styles.header}>
         <View>
           <Text style={styles.greeting}>Good Morning</Text>
-          <Text style={styles.brandName}>PharmAssist Professional</Text>
+          <Text style={styles.brandName}>PharmAssist</Text>
         </View>
       </View>
 

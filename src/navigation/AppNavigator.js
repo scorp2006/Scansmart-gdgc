@@ -11,6 +11,7 @@ import { Icon, Icons } from '../components/Icon';
 import { colors, typography } from '../styles';
 
 // Screens
+import LoginScreen from '../screens/LoginScreen';
 import DashboardScreen from '../screens/DashboardScreen';
 import UploadScreen from '../screens/UploadScreen';
 import ProcessingScreen from '../screens/ProcessingScreen';
@@ -23,6 +24,7 @@ import RemindersScreen from '../screens/RemindersScreen';
 
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
+const RootStack = createStackNavigator();
 
 // Stack Navigator for Scan Flow
 function ScanStack() {
@@ -149,11 +151,10 @@ function ProfileStack() {
 }
 
 // Main Tab Navigator
-export default function AppNavigator() {
+function MainTabs() {
   return (
-    <NavigationContainer>
-      <Tab.Navigator
-        screenOptions={({ route }) => ({
+    <Tab.Navigator
+      screenOptions={({ route }) => ({
           tabBarIcon: ({ focused, color, size }) => {
             let iconName;
 
@@ -207,6 +208,17 @@ export default function AppNavigator() {
           options={{ title: 'Profile' }}
         />
       </Tab.Navigator>
+  );
+}
+
+// Root Navigator with Login
+export default function AppNavigator() {
+  return (
+    <NavigationContainer>
+      <RootStack.Navigator screenOptions={{ headerShown: false }}>
+        <RootStack.Screen name="Login" component={LoginScreen} />
+        <RootStack.Screen name="MainApp" component={MainTabs} />
+      </RootStack.Navigator>
     </NavigationContainer>
   );
 }

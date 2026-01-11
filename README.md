@@ -1,4 +1,4 @@
-# PharmAssist Professional
+# PharmAssist
 
 AI-powered prescription analysis app that helps people understand their medications in multiple languages.
 
