@@ -34,8 +34,19 @@
     },
     "extra": {
       "eas": {
-        "projectId": "your-project-id"
+        "projectId": "da92949b-5ff8-4fe3-8007-6be089963207"
       }
-    }
+    },
+    "owner": "scorp2006",
+    "plugins": [
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#0D47A1"
+        }
+      ]
+    ]
   }
 }
